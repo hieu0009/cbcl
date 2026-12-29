@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown 06.02.2027</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: white;
+      
+
+      /* Background */
+      background:
+        -webkit-linear-gradient(rgba(3, 10, 35, 0.28), rgba(3, 10, 35, 0.42)),
+        url("")
+        center center / cover no-repeat fixed;
+      background:
+        -o-linear-gradient(rgba(3, 10, 35, 0.28), rgba(3, 10, 35, 0.42)),
+        url("")
+        center center / cover no-repeat fixed;
+      background:
+        linear-gradient(rgba(3, 10, 35, 0.28), rgba(3, 10, 35, 0.42)),
+        url("GROUP STAGE - SEADOG VS KIRK NOT THUMBNAIL.png")
+        center center / cover no-repeat fixed;
+    }
+@font-face {
+    font-family: "Euro24Font";
+    src: url("../Desktop/Hieu/Normal Files/Font/euro2024-20240706T125257Z-001/euro2024/UEFAEuro-BoldExtended.ttf")format("truetype");
+}
+	  h1 {
+    font-family: "Euro24Font", sans-serif;
+}
+	  p {
+    font-family: "Euro24Font", sans-serif;
+}
+	  div {
+    font-family: "Euro24Font", sans-serif;
+}
+
+.number {
+    font-family: "Euro24Font", sans-serif;
+}
+    .panel {
+      width: min(900px, 100%);
+      padding: 50px 30px;
+      text-align: center;
+
+      background: rgba(5, 13, 43, 0.66);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 28px;
+
+      box-shadow: 0 24px 80px rgba(0,0,0,0.42);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      color: #d4dcff;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      margin: 25px 0 10px;
+      font-size: clamp(34px, 6vw, 66px);
+    }
+
+    h1 span {
+      color: #b9c9ff;
+    }
+
+    .subtitle {
+      color: #e0e6ff;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 40px 0 30px;
+    }
+
+    .unit {
+      padding: 24px 8px;
+      background: rgba(3, 9, 30, 0.58);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+    }
+
+    .number {
+      display: block;
+      font-size: clamp(34px, 7vw, 62px);
+      font-weight: 800;
+    }
+
+    .label {
+      display: block;
+      margin-top: 10px;
+      color: #c5d0f3;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .date {
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #c5d0f3;
+      font-size: 12px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 14px;
+        background-attachment: scroll;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .panel {
+        padding: 30px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="panel">
+
+    <div class="eyebrow">
+      ✦ COUNTDOWN ✦
+    </div>
+
+    <h1>
+      Đếm ngược đến
+      <span>Cao Bằng Champions League</span>
+    </h1>
+
+    <p class="subtitle">
+      Thời gian còn lại cho đến
+    </p>
+
+    <div class="countdown">
+
+      <div class="unit">
+        <span class="number" id="days">00</span>
+        <span class="label">NGÀY</span>
+      </div>
+
+      <div class="unit">
+        <span class="number" id="hours">00</span>
+        <span class="label">GIỜ</span>
+      </div>
+
+      <div class="unit">
+        <span class="number" id="minutes">00</span>
+        <span class="label">PHÚT</span>
+      </div>
+
+      <div class="unit">
+        <span class="number" id="seconds">00</span>
+        <span class="label">GIÂY</span>
+      </div>
+
+    </div>
+
+    <div class="date">
+      06 THÁNG 02, 2027
+    </div>
+
+    <div class="footer">
+      Ngày tìm ra ngôi vương Cao Bằng ✦
+    </div>
+
+  </main>
+
+  <script>
+    const target = new Date(
+      "2027-02-06T00:00:00+07:00"
+    ).getTime();
+
+    const pad = n =>
+      String(n).padStart(2, "0");
+
+    function updateCountdown() {
+
+      const remaining = Math.max(
+        0,
+        target - Date.now()
+      );
+
+      const total = Math.floor(
+        remaining / 1000
+      );
+
+      const days = Math.floor(
+        total / 86400
+      );
+
+      const hours = Math.floor(
+        (total % 86400) / 3600
+      );
+
+      const minutes = Math.floor(
+        (total % 3600) / 60
+      );
+
+      const seconds = total % 60;
+
+      document.getElementById("days")
+        .textContent = String(days).padStart(3, "0");
+
+      document.getElementById("hours")
+        .textContent = pad(hours);
+
+      document.getElementById("minutes")
+        .textContent = pad(minutes);
+
+      document.getElementById("seconds")
+        .textContent = pad(seconds);
+
+      if (remaining === 0) {
+        document.querySelector(".subtitle")
+          .textContent = "It's Cao Bằng time!";
+      }
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
